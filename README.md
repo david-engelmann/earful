@@ -1,6 +1,59 @@
 # earful
 
+earful files each feedback item under every taxonomy theme whose phrases appear in it as whole words, counts the items per theme, and quotes cited examples word for word from the source items, so the verify command can re-derive every count and citation from the same folder.
+
 Earful reads a folder of feedback and produces theme counts where every theme carries verbatim cited examples from the source items. A rerun on the same folder with the same taxonomy reproduces the output byte for byte. It is a local tool with no hosted service, no dashboard, and no network calls in its counting path.
+
+## Run it
+
+From a clone, count the eleven synthetic items in the getting started example and verify the result. The repo pins Rust 1.91 in rust-toolchain.toml, and rustup installs that toolchain on first use if it is missing.
+
+```sh
+git clone https://github.com/david-engelmann/earful.git
+cd earful
+cargo run -q -p earful-cli -- count --folder examples/getting-started/corpus --taxonomy examples/getting-started/taxonomy.json --out /tmp/earful-run
+cargo run -q -p earful-cli -- verify --folder examples/getting-started/corpus --taxonomy examples/getting-started/taxonomy.json --themes /tmp/earful-run/themes.json
+```
+
+```text
+items=11 untagged=1 exact_duplicates=0 near_duplicate_pairs=0 themes=3 suppressed=1
+  crashes: 3
+  praise: 3
+  wishlist: 3
+ALL CHECKS PASS
+```
+
+The count writes themes.json and themes.md into /tmp/earful-run. The battery theme matches one item, under the minimum support of three, so it is listed as suppressed rather than dropped. The readable summary opens like this.
+
+```text
+# Feedback themes
+
+Items analysed 11. Items with no theme 1. Exact duplicates excluded 0. Near duplicate pairs flagged 0.
+
+## Crashes and freezes (3 items, 27.3%)
+
+- [item-01] "The app crashes every time I open the settings page."
+- [item-02] "It crashes on launch since the last update and freezes on the home screen."
+- [item-08] "It freezes when I attach a photo."
+```
+
+## Scope and boundaries
+
+| earful does | earful does not |
+|---|---|
+| Count the themes a taxonomy file names, with item ids and verbatim citations | Discover new themes on its own |
+| Report how many items matched no theme | Hide the untagged share or file every item somewhere |
+| Reproduce the same output byte for byte on a rerun with the same folder and taxonomy | Call a model or the network in its counting path |
+| Read a folder of .txt or .md files, a CSV file, or a JSONL file | Read mail archives, PDF files, or live connectors in version 1 |
+| Count labels a person or a model produced once and froze into a labelling file | Re-label items on each run |
+| Run locally from the command line | Host a service or a dashboard |
+
+## Docs
+
+- [docs/README.md](docs/README.md) maps the design records, the evidence, and the build slices.
+- [docs/TAXONOMY.md](docs/TAXONOMY.md) covers writing a taxonomy, how matching works, and minimum support.
+- [docs/FORMATS.md](docs/FORMATS.md) is the reference for every file the tool reads and writes.
+- [examples/](examples/README.md) has three worked examples, the getting started count, the labelling path, and the export path.
 
 ## What it does
 
