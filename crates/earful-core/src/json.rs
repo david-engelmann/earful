@@ -12,15 +12,22 @@
 /// A parsed JSON value. Numbers keep their raw source text.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Value {
+    /// JSON null.
     Null,
+    /// JSON true or false.
     Bool(bool),
+    /// A number, kept as its raw source text.
     Num(String),
+    /// A JSON string, unescaped.
     Str(String),
+    /// A JSON array, in source order.
     Arr(Vec<Value>),
+    /// A JSON object, as key and value pairs in source order.
     Obj(Vec<(String, Value)>),
 }
 
 impl Value {
+    /// The value for the first occurrence of `key` when this is an object.
     pub fn get(&self, key: &str) -> Option<&Value> {
         match self {
             Value::Obj(pairs) => pairs.iter().find(|(k, _)| k == key).map(|(_, v)| v),
@@ -28,6 +35,7 @@ impl Value {
         }
     }
 
+    /// The string, when this is a string.
     pub fn as_str(&self) -> Option<&str> {
         match self {
             Value::Str(s) => Some(s),
@@ -35,6 +43,7 @@ impl Value {
         }
     }
 
+    /// The array items, when this is an array.
     pub fn as_arr(&self) -> Option<&[Value]> {
         match self {
             Value::Arr(items) => Some(items),
@@ -42,6 +51,7 @@ impl Value {
         }
     }
 
+    /// Parses the raw number text as `f64`, when this is a number.
     pub fn as_f64(&self) -> Option<f64> {
         match self {
             Value::Num(raw) => raw.parse().ok(),

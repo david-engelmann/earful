@@ -21,17 +21,25 @@ pub const FORMAT: &str = "earful-themes/0.2";
 /// The maximum number of citations printed per theme.
 pub const MAX_CITATIONS: usize = 5;
 
+/// A verbatim citation of a theme in one item.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Citation {
+    /// The item the span was taken from.
     pub item_id: String,
+    /// The sentence span that carries a phrase of the theme, copied verbatim.
     pub span: String,
 }
 
+/// One theme in the report, after passing minimum support.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ThemeRow {
+    /// The theme id from the taxonomy.
     pub id: String,
+    /// The theme's plain language label.
     pub label: String,
+    /// The theme's kind, as written in the taxonomy.
     pub kind: String,
+    /// The canonical items filed under this theme, in corpus order.
     pub item_ids: Vec<String>,
     /// Every citation for the theme, in item order. The report
     /// prints only the first MAX_CITATIONS. Audit samples from
@@ -39,18 +47,30 @@ pub struct ThemeRow {
     pub citations: Vec<Citation>,
 }
 
+/// The result of a count over a corpus and a taxonomy.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Report {
+    /// The taxonomy version string.
     pub taxonomy_version: String,
+    /// The SHA-256 of the taxonomy file bytes as read.
     pub taxonomy_sha256: String,
+    /// The corpus hash, over every loaded item in ingest order.
     pub corpus_sha256: String,
+    /// How many items were loaded, before exact duplicates were set aside.
     pub items_in_folder: usize,
+    /// How many canonical items remain, the denominator for shares.
     pub items_total: usize,
+    /// Decode warnings carried from the corpus.
     pub decode_warnings: u64,
+    /// Exact duplicates as (duplicate id, canonical id), first in corpus order canonical.
     pub exact_duplicates: Vec<(String, String)>,
+    /// Canonical item id pairs whose token Jaccard is at or above 0.90, earlier first.
     pub near_duplicate_pairs: Vec<(String, String)>,
+    /// Canonical items that no theme claimed, in corpus order.
     pub untagged_item_ids: Vec<String>,
+    /// Themes that met minimum support, by descending count then id.
     pub themes: Vec<ThemeRow>,
+    /// Themes that had at least one item but fell under minimum support, as (id, count).
     pub suppressed: Vec<(String, usize)>,
     /// SHA-256 of the frozen labelling file counted from, when
     /// the run used one.

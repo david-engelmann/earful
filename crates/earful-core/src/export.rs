@@ -10,6 +10,7 @@ use crate::json::{self, Value};
 /// The source values the export starts with, per the spec.
 pub const SOURCES: [&str; 4] = ["support", "review", "in_app", "email"];
 
+/// The result of checking a dusk.fm export file against the contract.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ExportReport {
     /// Non empty lines in the file.
