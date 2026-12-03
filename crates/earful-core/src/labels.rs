@@ -18,33 +18,49 @@ use crate::report::canonical_items;
 use crate::taxonomy::Taxonomy;
 use std::collections::{HashMap, HashSet};
 
+/// Whether a labelling file is still a draft or has been frozen.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Status {
+    /// A draft. The counting core refuses it.
     Draft,
+    /// A frozen file, which must open with a freeze header.
     Frozen,
 }
 
+/// One label line, assigning a theme to an item.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Label {
+    /// The item this label names.
     pub item_id: String,
+    /// The theme this label assigns.
     pub theme_id: String,
+    /// The verbatim span in the item that supports the label.
     pub span: String,
+    /// Who wrote the label.
     pub labeler: String,
 }
 
+/// The header line a frozen labelling file opens with.
 #[derive(Debug, Clone, PartialEq)]
 pub struct FreezeHeader {
+    /// The corpus hash the file was frozen against.
     pub corpus_sha256: String,
+    /// The taxonomy hash the file was frozen against.
     pub taxonomy_sha256: String,
+    /// Who froze the file.
     pub reviewer: String,
     /// Per theme precision at freeze time. None is unmeasured.
     pub precision: Vec<(String, Option<f64>)>,
 }
 
+/// A parsed labelling file, draft or frozen.
 #[derive(Debug, Clone, PartialEq)]
 pub struct LabellingFile {
+    /// Draft or frozen, taken from the label lines.
     pub status: Status,
+    /// The freeze header, present only when the file is frozen.
     pub header: Option<FreezeHeader>,
+    /// The label lines, in file order.
     pub labels: Vec<Label>,
 }
 

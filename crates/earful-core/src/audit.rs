@@ -22,11 +22,16 @@ pub const MIN_MEASURED: usize = 5;
 /// The precision gate, four in five.
 pub const GATE: f64 = 0.80;
 
+/// One citation taken for the audit sample.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SampleEntry {
+    /// The theme these citations belong to.
     pub theme_id: String,
+    /// How many citations the theme had in the pool this entry was drawn from.
     pub theme_total: usize,
+    /// The item the sampled citation came from.
     pub item_id: String,
+    /// The verbatim citation span.
     pub span: String,
 }
 
@@ -108,14 +113,20 @@ pub fn render_worksheet(
     out
 }
 
+/// The scored audit result for one theme.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ThemeScore {
+    /// The theme these figures belong to.
     pub theme_id: String,
+    /// The theme's total citations, as recorded on the sample lines.
     pub theme_total: usize,
+    /// How many sample lines were scored for this theme.
     pub sampled: usize,
+    /// How many of those lines carried the verdict support.
     pub supports: usize,
     /// Precision, or None when the theme is unmeasured.
     pub precision: Option<f64>,
+    /// Whether precision met the four in five gate, or None when unmeasured.
     pub passed: Option<bool>,
 }
 

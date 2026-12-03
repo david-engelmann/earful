@@ -12,16 +12,23 @@
 use crate::sha256::sha256_hex;
 use std::path::Path;
 
+/// One corpus item after ingest.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Item {
+    /// The item id, usually the file name without its extension, or a row or line number.
     pub id: String,
+    /// The item text, with line endings normalised to LF.
     pub text: String,
+    /// The SHA-256 of the normalised text bytes, as 64 lowercase hex characters.
     pub sha256: String,
 }
 
+/// A loaded corpus, in ingest order.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Corpus {
+    /// The items, in the order they were read.
     pub items: Vec<Item>,
+    /// How many invalid UTF-8 sequences were replaced during decode.
     pub decode_warnings: u64,
 }
 

@@ -9,18 +9,27 @@
 use crate::json;
 use crate::sha256::sha256_hex;
 
+/// One theme in a taxonomy.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Theme {
+    /// A stable id for the theme.
     pub id: String,
+    /// The plain language label.
     pub label: String,
+    /// The kind, as written in the taxonomy file.
     pub kind: String,
+    /// The phrases that file an item under this theme, in taxonomy order.
     pub phrases: Vec<String>,
 }
 
+/// A loaded taxonomy and the hash of the file it came from.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Taxonomy {
+    /// The version string from the file.
     pub version: String,
+    /// The themes, in file order.
     pub themes: Vec<Theme>,
+    /// The SHA-256 of the file bytes exactly as read.
     pub sha256: String,
 }
 
